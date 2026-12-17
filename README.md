@@ -8,10 +8,10 @@ A Codex skill for building and reviewing editable Blender characters, plus an il
 
 ## Downloads
 
-- [Illustrated documentation · ZIP](https://github.com/GrinningStudios/blender-character-workflow/releases/download/v1.0.0/Kycera-Study.zip) — extract and open **index.html** offline, or [read the study here](docs/Study.md).
-- [Codex skill · ZIP](https://github.com/GrinningStudios/blender-character-workflow/releases/download/v1.0.0/blender-character-workflow.zip) — instructions, 25 reference notes, 17 Python helpers and the skill license.
-- [Kycera head only · ZIP](https://github.com/GrinningStudios/blender-character-workflow/releases/download/v1.0.0/Kycera-Head.zip) — editable Blender 5.3 file and a GLB gaze example. [Read the controls and limitations](docs/Head.md).
-- [SHA-256 checksums](SHA256SUMS.txt) · [All release files](https://github.com/GrinningStudios/blender-character-workflow/releases/tag/v1.0.0)
+- [Illustrated documentation · ZIP](https://raw.githubusercontent.com/GrinningStudios/blender-character-workflow/c0dd059c7669594d0eb991913e4be75a3dd9ebd9/Kycera-Study.zip) — extract and open **index.html** offline, or [read the study here](docs/Study.md).
+- [Codex skill · ZIP](https://raw.githubusercontent.com/GrinningStudios/blender-character-workflow/c0dd059c7669594d0eb991913e4be75a3dd9ebd9/blender-character-workflow.zip) — instructions, 25 reference notes, 17 Python helpers and the skill license.
+- [Kycera head only · ZIP](https://raw.githubusercontent.com/GrinningStudios/blender-character-workflow/c0dd059c7669594d0eb991913e4be75a3dd9ebd9/Kycera-Head.zip) — editable Blender 5.3 file and a GLB gaze example. [Read the controls and limitations](docs/Head.md).
+- [SHA-256 checksums](SHA256SUMS.txt) · [Browse downloads](https://github.com/GrinningStudios/blender-character-workflow/tree/downloads)
 
 Use the three named ZIPs for the complete set. GitHub's automatic source archive omits the model.
 
