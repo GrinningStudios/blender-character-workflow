@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Character Workflow"
+  short_description: "Check topology, facial depth, motion and likeness"
+  default_prompt: "Use $blender-character-workflow to block stretched quads and require independent cage and fit reviews. Require a separate likeness review of the fitted result before painting."

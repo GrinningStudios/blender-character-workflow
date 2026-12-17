@@ -1,0 +1,25 @@
+# Free character modeling lessons and production references
+
+Pick the lesson for the problem in front of you. Favor examples where the wireframe, movement and failure can be inspected. Each entry includes a practical test. The production order is a choice of this workflow. Some instructors also work from sculpts. No paid course files, paid add-ons or subscriptions are needed for the following lesson links.
+
+## Build the cage
+
+- [Julien Kaspar, Planning the Facial Retopology](https://studio.blender.org/training/stylized-character-workflow/5e5407ec8faf011a381510d7/). Start with this free Blender Studio lesson. Use the reference to draw the broad loop paths, attachment landmarks, articulation rows and pole locations on one half. Mirror and verify the movement lines. Trace an uninterrupted route around each lid and lip before filling the cheek.
+- [Dikko, Poly Modeling Faces](https://www.youtube.com/watch?v=YCX54Nffuys&t=395s). Direct polygon construction is the closest match for a new topology-first head. The chapter markers cover loops at 6:30, profile at 10:55, mouth at 13:55 and eyes at 16:10. Inspect the same open cage in profile and front before connecting it. For a denser source use [Snow face retopology](https://studio.blender.org/training/stylized-character-workflow/live-face-retopology/) as a worked retopology example.
+- [2AM, anime face topology at 4:13](https://www.youtube.com/watch?v=uptuXWNWpk0&t=253s) and [multi-angle inspection](https://www.youtube.com/watch?v=S16q4L0gnTw). Use these for stylized plane transitions and control over the silhouette. Skip the custom-shadow treatment when checking geometry. Reproduce the intended profile and underside under plain lighting.
+- [Dikko, Poly Modeling Bodies](https://www.youtube.com/watch?v=6ztn-S0o1DE&t=292s). Follow the joint layout at 4:52, shoulders at 12:00, hands at 22:56, the neck connection at 56:00 and the motion test at 58:33. Compare with [Blender Studio's body retopology demonstration](https://studio.blender.org/training/stylized-character-workflow/5e709fb1a6b24e2695e9c0a9/). Trace the armhole through the armpit and reduce excess finger rows on quieter planes.
+- [Blender Studio, free topology guide on poles and edge flow](https://studio.blender.org/training/stylized-character-workflow/5e600b3ffa0f94ccd11063ec/) and [facial articulation](https://studio.blender.org/training/stylized-character-workflow/5e5feb0f518a0e0ad4f0b7f8/). Use these visual guides to review the position of redirects and the relationship of neighboring loops.
+
+## Prove movement, finish the surface and rig
+
+- [Blender Studio, Basic Expression Shapekeys](https://studio.blender.org/training/stylized-character-workflow/5da05942e2e7bac4cc81bd5a/). On a throwaway copy test lid travel around the globe, crease release, mouth opening, teeth and interior clearance. Verify both half and full poses. Keep final rig construction for the last production stage.
+- [Rain UV study](https://studio.blender.org/training/stylized-character-workflow/5d529a4c1afa2dafe69820ce/) and [Snow body UV mapping](https://studio.blender.org/training/stylized-character-workflow/live-body-uv-mapping/). Pin alignment landmarks, correct distortion and examine the checker on eyelids and lips. Match texture layout to the target platform.
+- [Snow's free production sessions](https://studio.blender.org/training/stylized-character-workflow/chapter/bonus-chapter-snow/) cover outfit and hair topology, base colors, texture work, eyes and baking. Use the appropriate segment and verify across the seam under movement. Separate geometry inspection from finished materials.
+- [Dikko, FK and IK rig](https://www.youtube.com/watch?v=5RMtkdWgZ8g) and [weight painting](https://www.youtube.com/watch?v=ljW9YJeA79E&t=120s). Check vertex groups from 2:00, smoothing from 16:00 and clothing from 35:00. Compare adjacent joint bends and twists with the same cage. If support rows collapse even with reasonable weights, revisit connectivity.
+
+## Technical cross-checks
+
+- [Blender Mirror modifier](https://docs.blender.org/manual/en/4.5/modeling/modifiers/generate/mirror.html) and [edit symmetry](https://docs.blender.org/manual/en/4.5/modeling/meshes/tools/tool_settings.html) distinguish half-mesh generation from transforming existing partners. Check exact behavior in the installed build.
+- [Blender Studio, Generic Retopology](https://studio.blender.org/training/realistic-human-research/retopology/) and [Blender shape key introduction](https://docs.blender.org/manual/en/2.90/animation/shape_keys/introduction.html) explain the benefit of stable symmetric topology and consistent vertex identity.
+- [Epic, From Template Mesh](https://dev.epicgames.com/documentation/metahuman/from-template-mesh) explains landmark correspondence. Apply that principle to tracing features. Exact MetaHuman topology is specific to that pipeline.
+- [Epic, FBX Skeletal Mesh Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine) covers controlled triangulation, skeletal meshes and LODs. Use the target engine's import requirements and test the actual deliverable.
