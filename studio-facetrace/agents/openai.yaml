@@ -1,0 +1,5 @@
+interface:
+  display_name: "Studio FaceTrace"
+  short_description: "Fit facial topology and review motion offline"
+  default_prompt: "Use $studio-facetrace to review this head at its current stage and preserve approved work."
+

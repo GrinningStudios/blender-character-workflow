@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>FaceTrace | Adjust guides</title>
+<style>body{background:#101922;color:#e5f4ff;font:16px system-ui;max-width:1360px;margin:2em auto;padding:0 20px}main{display:flex;gap:20px;flex-wrap:wrap}canvas{display:block;max-width:100%;touch-action:none;cursor:crosshair}button{background:#64edce;border:0;padding:14px;font-weight:bold;border-radius:7px;margin-right:10px}h3{color:#7fe8dc}</style>
+<h1>Adjust search guides</h1><p>Drag the dots onto the feature edges. The lines connect search anchors. Blender fits the final curves on the surface. Mouth center points move vertically.</p>
+<button id="save">Download profile.json</button><button onclick="location.reload()">Reset edits</button>
+<p>Save as MODELNAME.profile.json beside your GLB (for example 500K.profile.json), then run Trace Head again. Keep a copy of your previous profile.</p><section><h2>Different head</h2>
+<p>Use a centered, upright face. Drag the cyan box onto the eye on the right of the screen and the orange box onto the mouth. Drag their bottom right handles to resize. The dashed line is the mirror plane. Save, run again, then fine-tune the close-ups below.</p>
+<label><input id="only" type="checkbox"> Face without ears and jaw strips (use for new heads)</label><br>
+<canvas id="overview" style="width:740px"></canvas></section>
+<main></main>
+<script>
+const cfg=PROFILE_DATA,images=IMAGE_DATA;
+const cv=document.querySelector('#overview'),g=cv.getContext('2d'),bg=new Image(),only=document.querySelector('#only');
+cv.width=cv.height=1000;only.checked=!!cfg.face_only;
+const boxes=['eye','lip'].map((name,i)=>{let [w,h,x,y,width]=cfg.views[name];return {name,x:500+x*1000/.9,y:500-y*1000/.9,w:width*1000/.9,c:i?'#ffad45':'#20ebdd'}});
+function overview(){g.drawImage(bg,0,0,1000,1000);g.setLineDash([6,7]);g.strokeStyle='white';g.strokeRect(500,0,1,1000);g.setLineDash([]);for(const b of boxes){g.strokeStyle=g.fillStyle=b.c;g.lineWidth=3;g.strokeRect(b.x-b.w/2,b.y-b.w/4,b.w,b.w/2);g.fillRect(b.x+b.w/2-9,b.y+b.w/4-9,18,18)}}
+bg.onload=overview;bg.src=images.overview;
+function xy(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*1000/r.height]}
+let drag;
+cv.onpointerdown=e=>{let [x,y]=xy(e);for(const b of boxes){let dx=x-b.x,dy=y-b.y;if(Math.abs(dx)>b.w/2+12||Math.abs(dy)>b.w/4+12)continue;drag={b,dx,dy,size:Math.hypot(dx-b.w/2,dy-b.w/4)<19};cv.setPointerCapture(e.pointerId);break}};
+cv.onpointermove=e=>{if(!drag)return;const {b,dx,dy,size}=drag;let [x,y]=xy(e);if(size)b.w=Math.max(35,Math.min(500,2*(x-b.x)));else{if(b.name==='eye')b.x=Math.max(510,x-dx);b.y=y-dy}
+cfg.views[b.name].splice(2,3,(b.x-500)*.0009,(500-b.y)*.0009,b.w*.0009);only.checked=true;overview()};
+cv.onlostpointercapture=()=>drag=null;
+
+for(const [key,sets] of Object.entries({eye:['upper_lid','lower_lid'],lip:['seam','upper_lip','lower_lip'],ear:['ear'],jaw:['jaw']})){
+ const box=document.createElement('section'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),im=new Image();
+ box.innerHTML='<h3>'+sets.join(' / ').replaceAll('_',' ')+'</h3>';box.append(canvas);document.querySelector('main').append(box);
+ [canvas.width,canvas.height]=cfg.views[key];
+ function paint(){ctx.drawImage(im,0,0,canvas.width,canvas.height);
+ sets.forEach((s,i)=>{const pts=cfg.anchors[s];ctx.strokeStyle=ctx.fillStyle=['#07eed0','#ffae39','#ff72bc'][i];ctx.lineWidth=2;ctx.beginPath();for(const p of pts)ctx.lineTo(...p);ctx.stroke();
+ for(const p of pts){ctx.beginPath();ctx.arc(...p,6,0,7);ctx.fill();ctx.save();ctx.strokeStyle='#061522';ctx.stroke();ctx.restore()}})}
+ im.onload=paint;im.src=images[key];
+ function point(e){let b=canvas.getBoundingClientRect();return [Math.round((e.clientX-b.left)*canvas.width/b.width),Math.round((e.clientY-b.top)*canvas.height/b.height)]}
+ let active=[];
+ canvas.onpointerdown=e=>{const [x,y]=point(e),all=sets.flatMap(s=>cfg.anchors[s]),dist=p=>Math.hypot(p[0]-x,p[1]-y),p=all.sort((a,b)=>dist(a)-dist(b))[0];if(dist(p)>16)return;active=all.filter(q=>q[0]===p[0]&&q[1]===p[1]);canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(!active.length)return;let [x,y]=point(e);for(let p of active){p[0]=key==='lip'&&sets.some(s=>cfg.anchors[s][0]===p)?320:Math.max(0,Math.min(canvas.width,x));p[1]=Math.max(0,Math.min(canvas.height,y))}paint()};
+ canvas.onlostpointercapture=()=>active=[];
+}
+document.getElementById('save').onclick=()=>{cfg.face_only=only.checked;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));link.download='profile.json';link.click()};
+</script>
+
+

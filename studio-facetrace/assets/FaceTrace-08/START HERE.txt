@@ -1,0 +1,10 @@
+STEP 6   /   FaceTrace 0.8 with Blender MCP
+
+1. Extract the folder on your Blender computer. Put the reduced GLB beside this file. Put the matching color and clay images in References.
+2. Open a fresh Blender session and connect your local AI assistant through Blender MCP. It needs local file access.
+3. In Studio, choose Step 6 and copy the prompt. Or drag the GLB onto Copy Blender Prompt.cmd on Windows. Paste into the connected AI chat.
+4. Review the editable wireframe, jaw, ears and eye fit. Ask for a blink from the front, side and below. Check for clipping or gaps. Save the reviewed .blend before continuing to UVs.
+
+The tracer fits separate eyeballs and inward eyelid folds. The sample profile needs adjustment for other heads. The assistant should correct problems at their source and show what it verified. Final eye colors, gaze controls and rigging are separate work.
+
+The package includes the tracing scripts, guide editor, sample profile and review examples. Blender, the Blender MCP connection and the AI assistant are separate requirements. See README.txt for the tracer controls. The sample PNGs illustrate the original fit and do not show your character.

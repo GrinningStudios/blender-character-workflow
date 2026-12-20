@@ -77,3 +77,7 @@ Test neutral, unilateral, intermediate, extreme and combined poses, including bl
 Record each decision with baseline, scope, symmetry plane, tolerance, measured errors, visual evidence, motion tests, exclusions and next action. Missing evidence means unverified. A downstream defect goes back to its earliest cause. Recheck dependent work after any repair.
 
 See [Free lessons and production references](character-lessons.md) for the worked examples behind these choices.
+
+## Rebuilding a head after reduction
+
+Use the approved sculpt and a new landmark layout. Never wrap a previous character's cage blindly. Compare the neutral from matched cameras before and after each projection or bridge. Inspect the alar wings and septum from below, lip rolls in profile and the mandibular border from behind the ear. A crease can follow compressed rows despite a watertight mesh. Check spacing and normal changes under grazing light, and distinguish a change to the source sculpt from a topology repair. Reopen the actual file and compare vertex coordinates by index if topology is unchanged.

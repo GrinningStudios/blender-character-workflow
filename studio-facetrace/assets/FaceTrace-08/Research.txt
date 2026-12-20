@@ -1,0 +1,56 @@
+FaceTrace 0.6   |   Research before adding anatomy
+
+Before extending a character, research the specific body part and how it needs to move. The standalone script runs offline and does not search the web. This reading list covers the current facial work. Search again for a new part, species or motion requirement. Use public anatomy terms only. Do not send any user assets to search engines.
+
+Nose and cheeks
+Thunder Cloud Studio illustrates edge flow along the nostril wing and lip corners.
+https://thundercloudstudio.artstation.com/blog/AgRyn/modeling-guide-to-face-topology
+Epic explains why a loop has to coincide with its intended fold.
+https://dev.epicgames.com/documentation/metahuman/from-template-mesh
+Blender Studio shows supporting creases and preserving sculpted form.
+https://studio.blender.org/training/stylized-character-workflow/5e54088c8faf011a381510e5/
+Inspect the nostril rim from below, the tip in profile, the lower lid in a squint and the cheek in a smile.
+
+Oral cavity and moving parts
+Blender Studio describes one stylized treatment of the tongue, teeth and mouth cavity.
+https://studio.blender.org/projects/settlers/5e7e34049978dd55ffdbd993/?asset=2613
+The Blender Rigify manual illustrates separate dental and tongue controls.
+https://docs.blender.org/manual/en/5.3/addons/rigify/bone_positioning.html
+Epic discusses the dependencies among jaw opening, lip poses, tooth position and tongue adjustment.
+https://dev.epicgames.com/documentation/metahuman/joints-matching
+An example of fitting teeth, gums and tongue in Blender by Ali Amir.
+https://www.youtube.com/watch?v=JuS9fs5faiw
+Inspect closed, speaking, smiling and open poses in section. Check the lip seal, throat-side closure, dental clearance and tongue travel.
+
+The ring counts, inferred shapes and test thresholds in this package are experimental choices for the sample.
+
+Dental revision
+Arch form varies. Review the incisor region, canine transition and posterior width separately.
+https://jap.or.kr/DOIx.php?id=10.4047%2Fjap.2017.9.5.321
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3081260/
+Assess incisor placement relative to the lip surface and check exposure during movement.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8471513/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8770963/
+Review the tongue tip and dorsum separately against the teeth and palate.
+https://link.springer.com/article/10.1186/s12903-025-06320-8
+These human studies inform visual checks. The stylized character has no known physical scale.
+No clinical dimensions or dental accuracy are assumed. Inspect the arches from above and the lip clearance from the side.
+
+FaceTrace 0.8 | Evidence and limits
+Forehead and scalp. Follow brow deformation and keep the cranial cap stable. Inspect the sagittal seam and the crown for pinching.
+https://studio.blender.org/training/stylized-character-workflow/9-hair-retopology/
+https://www.reallusion.com/character-creator/headshot/CC_Face_Base_Topology-UV_Guide.pdf#page=6
+Ears. Plan matching attachment borders. The animal ear sections, ring count and small travel are custom experiments for this bust. The human ear guide cannot establish beast anatomy.
+https://thundercloudstudio.artstation.com/blog/AgRyn/modeling-guide-to-face-topology
+Neck. Separate head control and neck twist. These rigging references informed the first pass.
+https://www.sidefx.com/docs/houdini/character/kinefx/rig_components/neckhead.html
+Additional research for side bends and pivot revision. Human skull-base flexion and upper cervical rotation are distinct. Rotation and lateral bending couple differently at different levels.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8035576/
+https://pubmed.ncbi.nlm.nih.gov/16418633/
+https://pubmed.ncbi.nlm.nih.gov/23375147/
+The sculpt has no skeletal landmarks inside it. All three centers, angle splits, falloffs and demonstration angles in swivel are provisional artistic choices. No source establishes them for this character. Check against a supplied skeleton or approved motion reference before rigging. Linear shape key interpolation does not reproduce rigid rotation between endpoints.
+
+
+Eye motion reference
+https://media.disneyanimation.com/uploads/production/publication_asset/66/asset/realisticEyeMotion.pdf
+The blink follows the globe. The fit parameters, fold burial, 68.5 percent upper travel and pose samples are FaceTrace design choices for review on this sculpt.

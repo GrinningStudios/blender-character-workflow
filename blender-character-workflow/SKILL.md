@@ -106,3 +106,8 @@ For anime cat ears, nekomimi or feline ear repairs, read [Anime cat ears](refere
 ## Stylized head revisions
 
 After topology review, inspect form with uniform diagnostic colors, real lights and cast shadows. Keep production textures unchanged during geometry review. Never paint shading or gradients to suggest a geometry correction. Read [Multi-view sculpting for stylized heads](references/multiview-face.md) before any geometry edits. Plan front, side and underside constraints together, recompute visible contours per view, smooth the combined 3D displacement, then verify the same mesh in clay and color with an additional oblique check. Keep the user's view and review requirements.
+
+## Facial review after polygon reduction
+
+Use [topology first](references/topology-first.md), [eye form](references/eye-form.md) and [eye rig](references/eye-rig.md) for a new facial cage, fitted globes and blink review. For expression work follow the studio-facetrace expression-transfer guide when available. Test both the full face and far-side silhouette.
+Read [Facial cage checks](references/facial-cage-checks.md) before editing a reduced head. For a saved face, preserve existing expression keys and use the optional $studio-facetrace companion for motion comparisons and offline viewer packaging. Local review works without Tailscale.
